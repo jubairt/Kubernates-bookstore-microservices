@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      containers:
+        - name: order-service
+          image: my_project-order_service:latest   # Docker Desktop can use local images
+          ports:
+            - containerPort: 8003
+          envFrom:
+            - secretRef:
+                name: order-env

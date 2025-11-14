@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: user-service
+  template:
+    metadata:
+      labels:
+        app: user-service
+    spec:
+      containers:
+        - name: user-service
+          image: my_project-user_service:latest   # Docker Desktop can use local images
+          ports:
+            - containerPort: 8001
+          envFrom:
+            - secretRef:
+                name: user-env
